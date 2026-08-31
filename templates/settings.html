@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - InventoryOS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .settings-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .settings-btn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: white;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        .settings-btn:hover {
+            transform: translateX(6px);
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+        }
+        .settings-btn .icon {
+            font-size: 24px;
+        }
+        .settings-btn small {
+            display: block;
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="center-container">
+        <div class="form-card" style="max-width: 440px;">
+            <h2>⚙️ System Settings</h2>
+            <p class="subtitle">Manage your account preferences</p>
+
+            <div class="settings-menu">
+                <a href="{{ url_for('auth.profile') }}" class="settings-btn">
+                    <span class="icon">👤</span>
+                    <div>
+                        Edit Profile
+                        <small>Update name, email & password</small>
+                    </div>
+                </a>
+
+                <a href="{{ url_for('inventory.notifications') }}" class="settings-btn">
+                    <span class="icon">🔔</span>
+                    <div>
+                        Notification Center
+                        <small>View stock & system alerts</small>
+                    </div>
+                </a>
+            </div>
+
+            <div style="text-align: center; margin-top: 24px;">
+                <a href="{{ url_for('home') }}" class="btn btn-secondary" style="width: 100%;">← Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

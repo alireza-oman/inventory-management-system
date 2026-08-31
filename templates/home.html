@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Inventory Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-top">
+                <div class="brand-title">
+                    📦 <span>InventoryOS</span>
+                </div>
+
+                {% if 'user_id' in session %}
+                <div class="user-nav">
+                    <span class="user-badge">👋 {{ session['username'] }}</span>
+                    <a href="{{ url_for('auth.settings') }}" class="btn-icon" title="Settings">⚙️</a>
+                    <a href="{{ url_for('auth.logout') }}" class="btn btn-logout">Logout</a>
+                </div>
+                {% else %}
+                <div class="user-nav">
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-outline">Login</a>
+                    <a href="{{ url_for('auth.signup') }}" class="btn btn-primary">Get Started</a>
+                </div>
+                {% endif %}
+            </div>
+        </header>
+
+        {% if 'user_id' in session %}
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card total-items">
+                <div class="stat-info">
+                    <h3>Total Items</h3>
+                    <p>{{ total_item }}</p>
+                </div>
+                <div class="stat-icon">📑</div>
+            </div>
+            <div class="stat-card total-stock">
+                <div class="stat-info">
+                    <h3>Total Stock</h3>
+                    <p>{{ total_stock }}</p>
+                </div>
+                <div class="stat-icon">📦</div>
+            </div>
+            <div class="stat-card total-value">
+                <div class="stat-info">
+                    <h3>Total Value</h3>
+                    <p>${{ "{:,.2f}".format(total_value) if total_value else '0.00' }}</p>
+                </div>
+                <div class="stat-icon">💰</div>
+            </div>
+            <div class="stat-card low-stock">
+                <div class="stat-info">
+                    <h3>Low Stock Alert</h3>
+                    <p>{{ low_stock_count }}</p>
+                </div>
+                <div class="stat-icon">⚠️</div>
+            </div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="toolbar">
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Search by name, SKU...">
+            </div>
+
+            <div class="filter-actions">
+                <select id="categoryFilter" class="custom-select" onchange="applyFilters()">
+                    <option value="">All Categories</option>
+                    <option value="General">General</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Office Supplies">Office Supplies</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <a href="{{ url_for('inventory.download_csv') }}" class="btn btn-secondary">
+                    ⬇ Export CSV
+                </a>
+            </div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="table-card">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Stock</th>
+                            <th>Price</th>
+                            <th>Status</th>
+                            <th>Category</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in products %}
+                        <tr class="{% if p.quantity == 0 %}out-of-stock{% elif p.quantity < 5 %}low-stock{% endif %}">
+                            <td>
+                                <div class="product-name" style="font-weight: 600;">{{ p.name }}</div>
+                            </td>
+                            <td>
+                                <span class="product-sku" style="color: var(--text-muted); font-family: monospace; font-size: 13px;">{{ p.sku }}</span>
+                            </td>
+                            <td>
+                                {% if p.quantity == 0 %}
+                                    <span style="color: var(--danger); font-weight: 700;">0 units</span>
+                                {% elif p.quantity < 5 %}
+                                    <span style="color: var(--warning); font-weight: 700;">{{ p.quantity }} units</span>
+                                {% else %}
+                                    <span style="font-weight: 600;">{{ p.quantity }}</span>
+                                {% endif %}
+                            </td>
+                            <td style="font-weight: 600;">${{ "{:,.2f}".format(p.price) }}</td>
+                            <td>
+                                {% if p.quantity > 0 %}
+                                    <span class="badge badge-success">In Stock</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Out of Stock</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="badge badge-category product-category">{{ p.category }}</span>
+                            </td>
+                            <td style="text-align: right;">
+                                <div class="action-buttons" style="justify-content: flex-end;">
+                                    <button type="button" class="action-btn btn-edit" title="Quick Edit" onclick="openQuickEdit({{ p.id }}, '{{ p.name }}', {{ p.price }}, {{ p.quantity }})">
+                                        ✏️
+                                    </button>
+                                    <a class="action-btn btn-del" title="Delete Product" href="{{ url_for('inventory.remove_product', product_id=p.id) }}" onclick="return confirmDelete(event)">
+                                        🗑️
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                                No products found. Click the <b>+</b> button below to add your first product!
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Floating Add Button -->
+        <a href="{{ url_for('inventory.add_product') }}" class="fab" title="Add Product">+</a>
+
+        {% else %}
+        <!-- Guest Welcome Card -->
+        <div class="center-container" style="min-height: 60vh;">
+            <div class="form-card" style="text-align: center;">
+                <h2>Welcome to InventoryOS</h2>
+                <p class="subtitle">A clean, modern way to manage your stock, pricing, and warehouse alerts.</p>
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-primary" style="padding: 12px 30px;">Sign In</a>
+                    <a href="{{ url_for('auth.signup') }}" class="btn btn-secondary" style="padding: 12px 30px;">Create Account</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Quick Edit Modal -->
+    <div id="quickEditModal" class="modal">
+        <div class="modal-content">
+            <button type="button" class="close-modal" onclick="closeModal()">✕</button>
+            <h2 style="font-size: 20px; margin-bottom: 20px; color: var(--text-main);">Quick Edit</h2>
+
+            <form id="quickEditForm" method="POST">
+                <input type="hidden" id="editProductId" name="product_id">
+
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="editName" name="name" class="input-control" required>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" id="editPrice" name="price" step="0.01" class="input-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="editQuantity" name="quantity" min="0" class="input-control" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a id="fullEditLink" href="#" class="btn btn-secondary">Full Edit →</a>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

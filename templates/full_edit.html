@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - InventoryOS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="center-container">
+        <div class="form-card" style="max-width: 580px;">
+            <a href="{{ url_for('home') }}" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px;">
+                ← Back to Dashboard
+            </a>
+
+            <h2>Full Edit Product</h2>
+            <p class="subtitle">Modify all parameters for {{ product.name }}</p>
+
+            <form action="{{ url_for('inventory.full_edit', product_id=product.id) }}" method="POST">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label>Product Name</label>
+                        <input type="text" name="name" class="input-control" value="{{ product.name }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>SKU (Product Code)</label>
+                        <input type="text" name="sku" class="input-control" value="{{ product.sku }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" class="input-control custom-select">
+                            <option value="General" {% if product.category == 'General' %}selected{% endif %}>General</option>
+                            <option value="Electronics" {% if product.category == 'Electronics' %}selected{% endif %}>Electronics</option>
+                            <option value="Accessories" {% if product.category == 'Accessories' %}selected{% endif %}>Accessories</option>
+                            <option value="Furniture" {% if product.category == 'Furniture' %}selected{% endif %}>Furniture</option>
+                            <option value="Office Supplies" {% if product.category == 'Office Supplies' %}selected{% endif %}>Office Supplies</option>
+                            <option value="Other" {% if product.category == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" name="price" step="0.01" class="input-control" value="{{ product.price }}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" name="quantity" min="0" class="input-control" value="{{ product.quantity }}" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Expiration Date</label>
+                        <input type="date" name="expiration_date" class="input-control"
+                               value="{{ product.expiration_date.strftime('%Y-%m-%d') if product.expiration_date else '' }}" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Update Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

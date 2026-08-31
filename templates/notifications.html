@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - InventoryOS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .notifications-wrapper {
+            max-width: 650px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-tab {
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .filter-tab.active, .filter-tab:hover {
+            background: white;
+            color: var(--primary);
+        }
+        .notification-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease;
+        }
+        .notification-card:hover {
+            transform: translateX(4px);
+        }
+        .notif-icon {
+            font-size: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .notification-card.danger .notif-icon { background: #fee2e2; }
+        .notification-card.warning .notif-icon { background: #fef3c7; }
+        .notification-card.success .notif-icon { background: #dcfce7; }
+        .notif-body { flex: 1; }
+        .notif-title { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+        .notif-msg { color: var(--text-muted); font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="notifications-wrapper">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h1 style="color: white; font-size: 24px; font-weight: 800;">🔔 Notifications</h1>
+                <a href="{{ url_for('home') }}" class="btn btn-outline" style="padding: 6px 16px; font-size: 13px;">← Dashboard</a>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All Alerts</button>
+                <button class="filter-tab" data-filter="danger">🔴 Out of Stock</button>
+                <button class="filter-tab" data-filter="warning">⚠️ Low Stock</button>
+                <button class="filter-tab" data-filter="success">🆕 New Products</button>
+            </div>
+
+            <!-- List -->
+            <div class="notifications-list">
+                {% for notif in notifications %}
+                <div class="notification-card {{ notif.type }}" data-type="{{ notif.type }}">
+                    <div class="notif-icon">{{ notif.icon }}</div>
+                    <div class="notif-body">
+                        <div class="notif-title">{{ notif.title }}</div>
+                        <div class="notif-msg">{{ notif.message }}</div>
+                    </div>
+                </div>
+                {% else %}
+                <div style="background: var(--glass-bg); padding: 40px; border-radius: var(--radius-md); text-align: center; color: var(--text-muted);">
+                    ✨ All clear! No new notifications.
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.dataset.filter;
+                document.querySelectorAll('.notification-card').forEach(card => {
+                    if (filter === 'all' || card.dataset.type === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - InventoryOS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="center-container">
+        <div class="form-card" style="max-width: 580px;">
+            <a href="{{ url_for('home') }}" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px;">
+                ← Back to Dashboard
+            </a>
+
+            <h2>Add New Product</h2>
+            <p class="subtitle">Fill in the product details to add to inventory.</p>
+
+            <form action="{{ url_for('inventory.add_product') }}" method="POST">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="name">Product Name</label>
+                        <input type="text" id="name" name="name" class="input-control" placeholder="e.g. Mechanical Keyboard" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sku">SKU / Code</label>
+                        <input type="text" id="sku" name="sku" class="input-control" placeholder="e.g. KB-102" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" class="input-control custom-select">
+                            <option value="General">General</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Office Supplies">Office Supplies</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity in Stock</label>
+                        <input type="number" id="quantity" name="quantity" class="input-control" min="0" placeholder="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Unit Price ($)</label>
+                        <input type="number" id="price" name="price" step="0.01" class="input-control" placeholder="0.00" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="expiration_date">Expiration Date</label>
+                        <input type="date" id="expiration_date" name="expiration_date" class="input-control" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('home') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

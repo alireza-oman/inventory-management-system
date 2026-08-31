@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - InventoryOS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="center-container">
+        <div class="form-card" style="max-width: 460px;">
+            <a href="{{ url_for('auth.settings') }}" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px;">
+                ← Back to Settings
+            </a>
+
+            <h2>👤 Edit Profile</h2>
+            <p class="subtitle">Keep your account information up to date</p>
+
+            <div class="flash-container">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="flash-msg {{ 'flash-success' if category == 'success' else 'flash-danger' }}">
+                                {{ '✓' if category == 'success' else '⚠️' }} {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <form method="POST">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" class="input-control" value="{{ user.username }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" class="input-control" value="{{ user.email }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>New Password (leave empty to keep current)</label>
+                    <input type="password" name="password" class="input-control" placeholder="••••••••">
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('auth.settings') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

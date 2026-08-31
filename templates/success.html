@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Created - InventoryOS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="center-container">
+        <div class="form-card" style="max-width: 400px; text-align: center;">
+            <div style="width: 64px; height: 64px; background: #dcfce7; color: #16a34a; font-size: 32px; border-radius: var(--radius-full); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                ✓
+            </div>
+
+            <h2>Account Created!</h2>
+            <p class="subtitle">Your account is ready. Log in to start managing your inventory.</p>
+
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary" style="width: 100%; padding: 12px;">Go to Login</a>
+        </div>
+    </div>
+
+</body>
+</html>
