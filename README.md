@@ -78,7 +78,7 @@ inventory-management-system/
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/inventory-management-system.git
+git clone https://github.com/alireza-oman/inventory-management-system.git
 cd inventory-management-system
 ```
 
