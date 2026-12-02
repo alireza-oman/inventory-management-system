@@ -17,7 +17,21 @@
             <h2>Full Edit Product</h2>
             <p class="subtitle">Modify all parameters for {{ product.name }}</p>
 
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-container">
+                        {% for category, message in messages %}
+                            <div class="flash-msg {{ 'flash-success' if category == 'success' else 'flash-danger' }}">
+                                {{ '✓' if category == 'success' else '⚠️' }} {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
             <form action="{{ url_for('inventory.full_edit', product_id=product.id) }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
                 <div class="form-grid">
                     <div class="form-group full-width">
                         <label>Product Name</label>
@@ -43,7 +57,7 @@
 
                     <div class="form-group">
                         <label>Price ($)</label>
-                        <input type="number" name="price" step="0.01" class="input-control" value="{{ product.price }}" required>
+                        <input type="number" name="price" step="0.01" min="0" class="input-control" value="{{ product.price }}" required>
                     </div>
 
                     <div class="form-group">
@@ -52,9 +66,9 @@
                     </div>
 
                     <div class="form-group full-width">
-                        <label>Expiration Date</label>
+                        <label>Expiration Date (Optional)</label>
                         <input type="date" name="expiration_date" class="input-control"
-                               value="{{ product.expiration_date.strftime('%Y-%m-%d') if product.expiration_date else '' }}" required>
+                               value="{{ product.expiration_date.strftime('%Y-%m-%d') if product.expiration_date else '' }}">
                     </div>
                 </div>
 
