@@ -1,13 +1,15 @@
 // باز کردن مودال ویرایش سریع
-function openQuickEdit(productId, name, price, quantity) {
-    document.getElementById('editProductId').value = productId;
+function openQuickEdit(button) {
+    const { id, name, price, quantity, quickEditUrl, fullEditUrl } = button.dataset;
+
+    document.getElementById('editProductId').value = id;
     document.getElementById('editName').value = name;
     document.getElementById('editPrice').value = price;
     document.getElementById('editQuantity').value = quantity;
 
     // تنظیم لینک ویرایش کامل و اکشن فرم
-    document.getElementById('fullEditLink').href = '/show_edit/' + productId;
-    document.getElementById('quickEditForm').action = '/quick_edit/' + productId;
+    document.getElementById('fullEditLink').href = fullEditUrl;
+    document.getElementById('quickEditForm').action = quickEditUrl;
 
     // نمایش مودال
     const modal = document.getElementById('quickEditModal');
@@ -45,13 +47,17 @@ function confirmDelete(event) {
 function applyFilters() {
     const searchInput = document.getElementById('searchInput');
     const categoryFilter = document.getElementById('categoryFilter');
-    
+
     const searchText = searchInput ? searchInput.value.toLowerCase().trim() : '';
     const selectedCategory = categoryFilter ? categoryFilter.value : '';
 
     const rows = document.querySelectorAll('tbody tr');
 
     rows.forEach(row => {
+        if (row.classList.contains('empty-row')) {
+            return;
+        }
+
         const nameElement = row.querySelector('.product-name');
         const skuElement = row.querySelector('.product-sku');
         const categoryElement = row.querySelector('.product-category');

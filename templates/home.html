@@ -31,6 +31,18 @@
             </div>
         </header>
 
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="flash-msg {{ 'flash-success' if category == 'success' else 'flash-danger' }}">
+                            {{ '✓' if category == 'success' else '⚠️' }} {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
         {% if 'user_id' in session %}
         <!-- Stats Grid -->
         <div class="stats-grid">
@@ -134,17 +146,29 @@
                             </td>
                             <td style="text-align: right;">
                                 <div class="action-buttons" style="justify-content: flex-end;">
-                                    <button type="button" class="action-btn btn-edit" title="Quick Edit" onclick="openQuickEdit({{ p.id }}, '{{ p.name }}', {{ p.price }}, {{ p.quantity }})">
+                                    <button type="button"
+                                            class="action-btn btn-edit"
+                                            title="Quick Edit"
+                                            data-id="{{ p.id }}"
+                                            data-name="{{ p.name }}"
+                                            data-price="{{ p.price }}"
+                                            data-quantity="{{ p.quantity }}"
+                                            data-quick-edit-url="{{ url_for('inventory.quick_edit', product_id=p.id) }}"
+                                            data-full-edit-url="{{ url_for('inventory.show_edit', product_id=p.id) }}"
+                                            onclick="openQuickEdit(this)">
                                         ✏️
                                     </button>
-                                    <a class="action-btn btn-del" title="Delete Product" href="{{ url_for('inventory.remove_product', product_id=p.id) }}" onclick="return confirmDelete(event)">
-                                        🗑️
-                                    </a>
+                                    <form action="{{ url_for('inventory.remove_product', product_id=p.id) }}" method="POST" style="display: inline;" onsubmit="return confirmDelete(event)">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="action-btn btn-del" title="Delete Product">
+                                            🗑️
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>
                         {% else %}
-                        <tr>
+                        <tr class="empty-row">
                             <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-muted);">
                                 No products found. Click the <b>+</b> button below to add your first product!
                             </td>
@@ -180,6 +204,7 @@
             <h2 style="font-size: 20px; margin-bottom: 20px; color: var(--text-main);">Quick Edit</h2>
 
             <form id="quickEditForm" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" id="editProductId" name="product_id">
 
                 <div class="form-group">
@@ -190,7 +215,7 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label>Price ($)</label>
-                        <input type="number" id="editPrice" name="price" step="0.01" class="input-control" required>
+                        <input type="number" id="editPrice" name="price" step="0.01" min="0" class="input-control" required>
                     </div>
 
                     <div class="form-group">
