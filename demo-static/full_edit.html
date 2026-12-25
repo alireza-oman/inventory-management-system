@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product - InventoryOS</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="full-edit">
+
+    <div class="demo-banner" role="status" aria-live="polite">
+        <div class="demo-banner-text">
+            <span class="demo-pill">Static Demo</span>
+            <span>Interactive Static Demo — Backend and database operations are simulated. Changes are stored locally in your browser.</span>
+        </div>
+        <div class="demo-banner-actions">
+            <button type="button" id="resetDemoBtn" class="demo-reset-btn" title="Restore initial sample inventory">↻ Reset Demo Data</button>
+        </div>
+    </div>
+
+    <div class="center-container">
+        <div class="form-card" style="max-width: 580px;">
+            <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px;">
+                ← Back to Dashboard
+            </a>
+
+            <h2>Full Edit Product</h2>
+            <p id="editSubtitle" class="subtitle">Modify all parameters for this product</p>
+
+            <div id="flashContainer" class="flash-container"></div>
+
+            <form id="fullEditForm">
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="name">Product Name</label>
+                        <input type="text" id="name" name="name" class="input-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sku">SKU (Product Code)</label>
+                        <input type="text" id="sku" name="sku" class="input-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" class="input-control custom-select">
+                            <option value="General">General</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Office Supplies">Office Supplies</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price ($)</label>
+                        <input type="number" id="price" name="price" step="0.01" min="0" class="input-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" name="quantity" min="0" class="input-control" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="expiration_date">Expiration Date (Optional)</label>
+                        <input type="date" id="expiration_date" name="expiration_date" class="input-control">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="index.html" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Update Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

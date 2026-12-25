@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Inventory Dashboard - InventoryOS</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+
+    <div class="demo-banner" role="status" aria-live="polite">
+        <div class="demo-banner-text">
+            <span class="demo-pill">Static Demo</span>
+            <span>Interactive Static Demo — Backend and database operations are simulated. Changes are stored locally in your browser.</span>
+        </div>
+        <div class="demo-banner-actions">
+            <button type="button" id="resetDemoBtn" class="demo-reset-btn" title="Restore initial sample inventory">↻ Reset Demo Data</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-top">
+                <a href="index.html" class="brand-title">
+                    📦 <span>InventoryOS</span>
+                </a>
+                <div id="userNav" class="user-nav"></div>
+            </div>
+        </header>
+
+        <div id="flashContainer" class="flash-container"></div>
+
+        <!-- Authenticated Dashboard View -->
+        <div id="dashboardContent">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card total-items">
+                    <div class="stat-info">
+                        <h3>Total Items</h3>
+                        <p id="statTotalItems">0</p>
+                    </div>
+                    <div class="stat-icon">📑</div>
+                </div>
+                <div class="stat-card total-stock">
+                    <div class="stat-info">
+                        <h3>Total Stock</h3>
+                        <p id="statTotalStock">0</p>
+                    </div>
+                    <div class="stat-icon">📦</div>
+                </div>
+                <div class="stat-card total-value">
+                    <div class="stat-info">
+                        <h3>Total Value</h3>
+                        <p id="statTotalValue">$0.00</p>
+                    </div>
+                    <div class="stat-icon">💰</div>
+                </div>
+                <div class="stat-card low-stock">
+                    <div class="stat-info">
+                        <h3>Low Stock Alert</h3>
+                        <p id="statLowStock">0</p>
+                    </div>
+                    <div class="stat-icon">⚠️</div>
+                </div>
+            </div>
+
+            <!-- Action Toolbar -->
+            <div class="toolbar">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by name, SKU...">
+                </div>
+
+                <div class="filter-actions">
+                    <select id="categoryFilter" class="custom-select">
+                        <option value="">All Categories</option>
+                        <option value="General">General</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Office Supplies">Office Supplies</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <button type="button" id="exportCsvBtn" class="btn btn-secondary">
+                        ⬇ Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>SKU</th>
+                                <th>Stock</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Category</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Add Button -->
+        <a id="fabAddBtn" href="add_product.html" class="fab" title="Add Product">+</a>
+
+        <!-- Guest Welcome Card (visible after logout) -->
+        <div id="guestContent" class="center-container hidden" style="min-height: 55vh;">
+            <div class="form-card" style="text-align: center;">
+                <h2>Welcome to InventoryOS</h2>
+                <p class="subtitle">A clean, modern way to manage your stock, pricing, and warehouse alerts.</p>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                    <button type="button" id="guestEnterDemoBtn" class="btn btn-primary" style="padding: 12px 26px;">Enter Demo Mode</button>
+                    <a href="login.html" class="btn btn-secondary" style="padding: 12px 26px;">Sign In</a>
+                    <a href="signup.html" class="btn btn-secondary" style="padding: 12px 26px;">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Edit Modal -->
+    <div id="quickEditModal" class="modal">
+        <div class="modal-content">
+            <button type="button" id="closeModalBtn" class="close-modal" aria-label="Close modal">✕</button>
+            <h2 style="font-size: 20px; margin-bottom: 20px; color: var(--text-main);">Quick Edit</h2>
+
+            <form id="quickEditForm">
+                <input type="hidden" id="editProductId" name="product_id">
+
+                <div class="form-group">
+                    <label for="editName">Product Name</label>
+                    <input type="text" id="editName" name="name" class="input-control" required>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editPrice">Price ($)</label>
+                        <input type="number" id="editPrice" name="price" step="0.01" min="0" class="input-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editQuantity">Quantity</label>
+                        <input type="number" id="editQuantity" name="quantity" min="0" class="input-control" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a id="fullEditLink" href="full_edit.html" class="btn btn-secondary">Full Edit →</a>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

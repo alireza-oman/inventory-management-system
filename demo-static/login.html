@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - InventoryOS</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+
+    <div class="demo-banner" role="status" aria-live="polite">
+        <div class="demo-banner-text">
+            <span class="demo-pill">Static Demo</span>
+            <span>Interactive Static Demo — Backend and database operations are simulated. Changes are stored locally in your browser.</span>
+        </div>
+        <div class="demo-banner-actions">
+            <button type="button" id="resetDemoBtn" class="demo-reset-btn" title="Restore initial sample inventory">↻ Reset Demo Data</button>
+        </div>
+    </div>
+
+    <div class="center-container">
+        <div class="form-card" style="max-width: 420px;">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Enter your credentials to access your dashboard</p>
+
+            <div class="demo-auth-box">
+                <div><strong>Demo Account:</strong> <code>demo</code> / <code>demo123</code></div>
+                <div class="demo-auth-note">Authentication is simulated locally in your browser for preview purposes only.</div>
+                <button type="button" id="quickDemoLoginBtn" class="btn btn-secondary" style="width: 100%; margin-top: 10px; padding: 8px 14px; font-size: 13px;">
+                    ⚡ Instant Demo Sign In
+                </button>
+            </div>
+
+            <div id="flashContainer" class="flash-container"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="input-control" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="input-control" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Sign In</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted);">
+                Don't have an account?
+                <a href="signup.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

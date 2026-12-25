@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - InventoryOS</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="signup">
+
+    <div class="demo-banner" role="status" aria-live="polite">
+        <div class="demo-banner-text">
+            <span class="demo-pill">Static Demo</span>
+            <span>Interactive Static Demo — Backend and database operations are simulated. Changes are stored locally in your browser.</span>
+        </div>
+        <div class="demo-banner-actions">
+            <button type="button" id="resetDemoBtn" class="demo-reset-btn" title="Restore initial sample inventory">↻ Reset Demo Data</button>
+        </div>
+    </div>
+
+    <div class="center-container">
+        <div class="form-card" style="max-width: 440px;">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join InventoryOS to manage your products effortlessly</p>
+
+            <div class="demo-auth-box">
+                <div><strong>Demo Notice:</strong> Accounts created here are stored only in your browser's <code>localStorage</code> and are not real security credentials.</div>
+            </div>
+
+            <div id="flashContainer" class="flash-container"></div>
+
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="input-control" placeholder="Choose a username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="input-control" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="input-control" placeholder="••••••••" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="input-control" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Create Account</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted);">
+                Already have an account?
+                <a href="login.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Log In</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
